@@ -1,6 +1,6 @@
 {
   "name": "ploi-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Ploi.io API - manage servers, sites, and databases with Claude",
   "type": "module",
   "bin": {
