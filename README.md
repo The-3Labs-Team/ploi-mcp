@@ -15,22 +15,40 @@ Deploy your sites with a simple "deploy" command - no clicking around in dashboa
 
 ## Installation
 
+### Option 1: Global Install (Recommended)
+
 ```bash
 npm install -g ploi-mcp
 ```
 
-Or use directly with npx (no install needed):
+### Option 2: No Install (using npx)
 
-```bash
-npx -y ploi-mcp --token YOUR_TOKEN
-```
+Skip installation - npx will download and run it automatically when configured.
 
 ## Quick Start
 
-1. Get your API token from [ploi.io/profile/api-keys](https://ploi.io/profile/api-keys)
+### Step 1: Get your API token
 
-2. Add to your Claude Code config (`~/.claude.json`):
+Get your token from [ploi.io/profile/api-keys](https://ploi.io/profile/api-keys)
 
+### Step 2: Configure Claude Code
+
+Add to `~/.claude.json`:
+
+**If you installed globally:**
+```json
+{
+  "mcpServers": {
+    "ploi": {
+      "type": "stdio",
+      "command": "ploi-mcp",
+      "args": ["--token", "YOUR_TOKEN"]
+    }
+  }
+}
+```
+
+**If using npx (no install):**
 ```json
 {
   "mcpServers": {
@@ -43,34 +61,25 @@ npx -y ploi-mcp --token YOUR_TOKEN
 }
 ```
 
-Or using environment variable:
+### Step 3: Restart Claude Code
 
-```json
-{
-  "mcpServers": {
-    "ploi": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "ploi-mcp"],
-      "env": {
-        "PLOI_API_TOKEN": "YOUR_TOKEN"
-      }
-    }
-  }
-}
-```
+Close and reopen Claude Code for the MCP server to load.
 
-3. Restart Claude Code
+### Step 4: Link your project
 
-4. Link your project:
+In Claude Code, say:
 ```
 "Link this project to mydomain.com"
 ```
 
-5. Deploy anytime:
+### Step 5: Deploy anytime
+
+Just say:
 ```
 "deploy"
 ```
+
+That's it! The deployment will run and notify you when complete.
 
 ## Configuration
 
@@ -90,6 +99,21 @@ Add to `~/.claude.json`:
 }
 ```
 
+Or using environment variable:
+```json
+{
+  "mcpServers": {
+    "ploi": {
+      "type": "stdio",
+      "command": "ploi-mcp",
+      "env": {
+        "PLOI_API_TOKEN": "YOUR_TOKEN"
+      }
+    }
+  }
+}
+```
+
 ### Claude Desktop
 
 Add to config file:
@@ -100,8 +124,8 @@ Add to config file:
 {
   "mcpServers": {
     "ploi": {
-      "command": "npx",
-      "args": ["-y", "ploi-mcp", "--token", "YOUR_TOKEN"]
+      "command": "ploi-mcp",
+      "args": ["--token", "YOUR_TOKEN"]
     }
   }
 }
