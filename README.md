@@ -13,11 +13,38 @@ Deploy your sites with a simple "deploy" command - no clicking around in dashboa
 - **Site management** - Deploy, suspend, resume, view logs
 - **Database management** - List databases, create backups
 
+## Installation
+
+```bash
+npm install -g ploi-mcp
+```
+
+Or use directly with npx (no install needed):
+
+```bash
+npx -y ploi-mcp --token YOUR_TOKEN
+```
+
 ## Quick Start
 
-1. Get your API token from [Ploi API Keys](https://ploi.io/profile/api-keys)
+1. Get your API token from [ploi.io/profile/api-keys](https://ploi.io/profile/api-keys)
 
-2. Add to Claude Code (`~/.claude.json`):
+2. Add to your Claude Code config (`~/.claude.json`):
+
+```json
+{
+  "mcpServers": {
+    "ploi": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "ploi-mcp", "--token", "YOUR_TOKEN"]
+    }
+  }
+}
+```
+
+Or using environment variable:
+
 ```json
 {
   "mcpServers": {
@@ -26,7 +53,7 @@ Deploy your sites with a simple "deploy" command - no clicking around in dashboa
       "command": "npx",
       "args": ["-y", "ploi-mcp"],
       "env": {
-        "PLOI_API_TOKEN": "your_token_here"
+        "PLOI_API_TOKEN": "YOUR_TOKEN"
       }
     }
   }
@@ -45,20 +72,6 @@ Deploy your sites with a simple "deploy" command - no clicking around in dashboa
 "deploy"
 ```
 
-## Installation
-
-### Global Install
-
-```bash
-npm install -g ploi-mcp
-```
-
-### Or use npx (no install needed)
-
-```bash
-npx ploi-mcp
-```
-
 ## Configuration
 
 ### Claude Code
@@ -71,9 +84,7 @@ Add to `~/.claude.json`:
     "ploi": {
       "type": "stdio",
       "command": "ploi-mcp",
-      "env": {
-        "PLOI_API_TOKEN": "your_token_here"
-      }
+      "args": ["--token", "YOUR_TOKEN"]
     }
   }
 }
@@ -90,16 +101,23 @@ Add to config file:
   "mcpServers": {
     "ploi": {
       "command": "npx",
-      "args": ["-y", "ploi-mcp"],
-      "env": {
-        "PLOI_API_TOKEN": "your_token_here"
-      }
+      "args": ["-y", "ploi-mcp", "--token", "YOUR_TOKEN"]
     }
   }
 }
 ```
 
-## Project Setup
+## Usage
+
+### Command Line Options
+
+```bash
+ploi-mcp --token YOUR_TOKEN
+ploi-mcp -t YOUR_TOKEN
+PLOI_API_TOKEN=YOUR_TOKEN ploi-mcp
+```
+
+### Project Setup
 
 Link a project to its Ploi site for one-command deployments:
 
@@ -123,7 +141,7 @@ Now just say `"deploy"` and it will:
 
 ## Available Tools
 
-### Project Tools (use these!)
+### Project Tools
 
 | Tool | Description |
 |------|-------------|
@@ -174,27 +192,13 @@ Now just say `"deploy"` and it will:
 ## Development
 
 ```bash
-# Clone
 git clone https://github.com/sudanese/ploi-mcp.git
 cd ploi-mcp
-
-# Install
 npm install
-
-# Build
 npm run build
-
-# Watch mode
-npm run dev
-
-# Link for local testing
 npm link
 ```
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT
