@@ -124,12 +124,15 @@ export class PloiClient {
     await this.request<void>("POST", `/servers/${id}/restart`);
   }
 
-  async getServerLogs(id: number, type: string = "auth"): Promise<string> {
-    const response = await this.request<ApiResponse<string | null>>(
+  async getServerLogs(id: number): Promise<string> {
+    const response = await this.request<PaginatedResponse<{ description: string; content: string; site_id: number | null; server_id: number; created_at: string }>>(
       "GET",
-      `/servers/${id}/logs/${type}`
+      `/servers/${id}/logs`
     );
-    return response.data ?? "No logs available";
+    if (!response.data || response.data.length === 0) return "No logs available";
+    return response.data
+      .map((entry) => `[${entry.created_at}] ${entry.description}\n${entry.content || ""}`)
+      .join("\n---\n");
   }
 
   // Sites
@@ -157,11 +160,14 @@ export class PloiClient {
   }
 
   async getSiteLogs(serverId: number, siteId: number): Promise<string> {
-    const response = await this.request<ApiResponse<string | null>>(
+    const response = await this.request<PaginatedResponse<{ id: number; description: string; content: string; type: string | null; created_at: string }>>(
       "GET",
       `/servers/${serverId}/sites/${siteId}/log`
     );
-    return response.data ?? "No logs available";
+    if (!response.data || response.data.length === 0) return "No logs available";
+    return response.data
+      .map((entry) => `[${entry.created_at}] ${entry.description}\n${entry.content || ""}`)
+      .join("\n---\n");
   }
 
   async suspendSite(serverId: number, siteId: number): Promise<void> {

@@ -7,7 +7,7 @@ export function registerDatabaseTools(server: McpServer, client: PloiClient) {
     "list_databases",
     "List databases on a server",
     {
-      server_id: z.number().describe("The ID of the server"),
+      server_id: z.coerce.number().describe("The ID of the server"),
     },
     async ({ server_id }) => {
       const databases = await client.listDatabases(server_id);
@@ -26,8 +26,8 @@ export function registerDatabaseTools(server: McpServer, client: PloiClient) {
     "create_database_backup",
     "Create a backup of a database",
     {
-      server_id: z.number().describe("The ID of the server"),
-      database_id: z.number().describe("The ID of the database to backup"),
+      server_id: z.coerce.number().describe("The ID of the server"),
+      database_id: z.coerce.number().describe("The ID of the database to backup"),
     },
     async ({ server_id, database_id }) => {
       await client.createDatabaseBackup(server_id, database_id);

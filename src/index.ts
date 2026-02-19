@@ -5,7 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { PloiClient } from "./client.js";
 import { registerAllTools } from "./tools/index.js";
 
-const VERSION = "0.1.1";
+const VERSION = "0.1.3";
 
 function showHelp() {
   console.log(`

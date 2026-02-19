@@ -28,7 +28,7 @@ export function registerSiteTools(server: McpServer, client: PloiClient) {
     "list_sites",
     "List all sites on a server",
     {
-      server_id: z.number().describe("The ID of the server"),
+      server_id: z.coerce.number().describe("The ID of the server"),
     },
     async ({ server_id }) => {
       const sites = await client.listSites(server_id);
@@ -47,8 +47,8 @@ export function registerSiteTools(server: McpServer, client: PloiClient) {
     "get_site",
     "Get details of a specific site",
     {
-      server_id: z.number().describe("The ID of the server"),
-      site_id: z.number().describe("The ID of the site"),
+      server_id: z.coerce.number().describe("The ID of the server"),
+      site_id: z.coerce.number().describe("The ID of the site"),
     },
     async ({ server_id, site_id }) => {
       const site = await client.getSite(server_id, site_id);
@@ -67,8 +67,8 @@ export function registerSiteTools(server: McpServer, client: PloiClient) {
     "deploy_site",
     "Trigger deployment for a site and wait for it to complete. Returns status when done.",
     {
-      server_id: z.number().describe("The ID of the server"),
-      site_id: z.number().describe("The ID of the site to deploy"),
+      server_id: z.coerce.number().describe("The ID of the server"),
+      site_id: z.coerce.number().describe("The ID of the site to deploy"),
     },
     async ({ server_id, site_id }) => {
       await client.deploySite(server_id, site_id);
@@ -121,19 +121,30 @@ export function registerSiteTools(server: McpServer, client: PloiClient) {
     "get_site_logs",
     "Get deployment/site logs",
     {
-      server_id: z.number().describe("The ID of the server"),
-      site_id: z.number().describe("The ID of the site"),
+      server_id: z.coerce.number().describe("The ID of the server"),
+      site_id: z.coerce.number().describe("The ID of the site"),
     },
     async ({ server_id, site_id }) => {
-      const logs = await client.getSiteLogs(server_id, site_id);
-      return {
-        content: [
-          {
-            type: "text" as const,
-            text: logs,
-          },
-        ],
-      };
+      try {
+        const logs = await client.getSiteLogs(server_id, site_id);
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: String(logs || "No logs available"),
+            },
+          ],
+        };
+      } catch (error) {
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `Error fetching site logs: ${error instanceof Error ? error.message : String(error)}`,
+            },
+          ],
+        };
+      }
     }
   );
 
@@ -141,8 +152,8 @@ export function registerSiteTools(server: McpServer, client: PloiClient) {
     "suspend_site",
     "Suspend a site",
     {
-      server_id: z.number().describe("The ID of the server"),
-      site_id: z.number().describe("The ID of the site to suspend"),
+      server_id: z.coerce.number().describe("The ID of the server"),
+      site_id: z.coerce.number().describe("The ID of the site to suspend"),
     },
     async ({ server_id, site_id }) => {
       await client.suspendSite(server_id, site_id);
@@ -161,8 +172,8 @@ export function registerSiteTools(server: McpServer, client: PloiClient) {
     "resume_site",
     "Resume a suspended site",
     {
-      server_id: z.number().describe("The ID of the server"),
-      site_id: z.number().describe("The ID of the site to resume"),
+      server_id: z.coerce.number().describe("The ID of the server"),
+      site_id: z.coerce.number().describe("The ID of the site to resume"),
     },
     async ({ server_id, site_id }) => {
       await client.resumeSite(server_id, site_id);

@@ -24,7 +24,7 @@ export function registerServerTools(server: McpServer, client: PloiClient) {
     "get_server",
     "Get details of a specific server",
     {
-      server_id: z.number().describe("The ID of the server"),
+      server_id: z.coerce.number().describe("The ID of the server"),
     },
     async ({ server_id }) => {
       const serverInfo = await client.getServer(server_id);
@@ -43,7 +43,7 @@ export function registerServerTools(server: McpServer, client: PloiClient) {
     "restart_server",
     "Restart a server",
     {
-      server_id: z.number().describe("The ID of the server to restart"),
+      server_id: z.coerce.number().describe("The ID of the server to restart"),
     },
     async ({ server_id }) => {
       await client.restartServer(server_id);
@@ -60,25 +60,31 @@ export function registerServerTools(server: McpServer, client: PloiClient) {
 
   server.tool(
     "get_server_logs",
-    "Get server logs",
+    "Get recent server activity logs",
     {
-      server_id: z.number().describe("The ID of the server"),
-      log_type: z
-        .enum(["auth", "error", "lastlog", "syslog"])
-        .optional()
-        .default("auth")
-        .describe("Type of log to retrieve: auth, error, lastlog, or syslog"),
+      server_id: z.coerce.number().describe("The ID of the server"),
     },
-    async ({ server_id, log_type }) => {
-      const logs = await client.getServerLogs(server_id, log_type);
-      return {
-        content: [
-          {
-            type: "text" as const,
-            text: logs,
-          },
-        ],
-      };
+    async ({ server_id }) => {
+      try {
+        const logs = await client.getServerLogs(server_id);
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: String(logs || "No logs available"),
+            },
+          ],
+        };
+      } catch (error) {
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `Error fetching server logs: ${error instanceof Error ? error.message : String(error)}`,
+            },
+          ],
+        };
+      }
     }
   );
 }
